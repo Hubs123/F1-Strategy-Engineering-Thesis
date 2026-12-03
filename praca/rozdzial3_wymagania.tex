@@ -1,0 +1,39 @@
+\section{Wymagania i projekt systemu}
+\label{chap:wymagania}
+% Zakres pkt 3 i 5.
+
+\subsection{Tryby pracy systemu}
+% Za \cite{Heilmeier2020MC}: dwa zastosowania symulatora wyścigu.
+System obsługuje dwa tryby pracy odpowiadające dwóm zastosowaniom narzędzi strategicznych w sportach motorowych~\cite{Heilmeier2020MC}:
+\begin{enumerate}
+    \item \textbf{przed wyścigiem} -- wyznaczenie szybkiej strategii bazowej oraz ocena scenariuszy ,,co jeśli'' przygotowujących stratega do wyścigu (rekomendacja, ranking strategii, ocena ryzyka Monte Carlo, scenariusze z konkretnymi zdarzeniami, przegląd momentu wyjazdu SC, analiza wrażliwości, pojedynek z rywalem),
+    \item \textbf{w trakcie wyścigu} -- ciągła ponowna ocena strategii przez przewidywanie wyniku różnych opcji strategicznych (zjazd teraz, zjazd za $k$ okrążeń, jazda do mety, polityki reagujące) od bieżącego stanu wyścigu, z aktualizacją modelu degradacji na podstawie obserwowanych czasów okrążeń.
+\end{enumerate}
+
+\subsection{Wymagania funkcjonalne}
+% WF1 definiowanie scenariusza wyścigu (tor, mieszanki, samochód, kierowca, zdarzenia losowe) i zapis/odczyt (JSON)
+% WF2 kalibracja parametrów na podstawie danych historycznych (FastF1)
+% WF3 wyznaczenie strategii optymalnej (DP) i rankingu typów strategii
+% WF4 symulacja Monte Carlo wybranych strategii i polityk
+% WF5 porównanie strategii: tabela ryzyka, wykresy
+% WF6 analiza wrażliwości na parametry
+% WF7 prezentacja rekomendacji: okrążenia zjazdów, mieszanki, ocena ryzyka
+% WF8 scenariusze ,,co jeśli'' z konkretnymi zdarzeniami (SC/VSC/deszcz) i porównanie z optimum z wiedzą z góry
+% WF9 ocena opcji od bieżącego stanu wyścigu (tryb w trakcie wyścigu), aktualizacja degradacji z obserwacji
+% WF10 pula kompletów opon, przepisy specyficzne dla wyścigu, pojedynek z rywalem (undercut/overcut)
+
+\subsection{Wymagania niefunkcjonalne}
+% - czas odpowiedzi < 10 s; open-source; Python 3.12; testowalność (pytest); przenośność
+
+\subsection{Model danych}
+% Diagram klas (UML) – klasy z models.py: Track, Car, Driver, TyreCompound (+DegradationModel),
+% RandomEvents, Regulations, RaceScenario, Stint, Strategy.
+% Tabela atrybutów z jednostkami.
+
+\subsection{Architektura systemu}
+% Warstwy: dane (FastF1 -> clean_laps -> kalibracja) | model (LapTimeModel) | optymalizacja (DP)
+% | symulacja (MC + polityki) | ocena (metrics, sensitivity) | prezentacja (CLI, GUI)
+% Diagram komponentów + diagram przepływu danych.
+
+\subsection{Dobór technologii}
+% Python, NumPy, pandas, FastF1, matplotlib, GUI (Streamlit vs PySide6 – uzasadnienie wyboru), pytest.

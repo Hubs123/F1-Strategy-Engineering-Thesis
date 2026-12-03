@@ -1,0 +1,28 @@
+\section{Przegląd metod wspomagania decyzji strategicznych w sportach motorowych}
+\label{chap:przeglad}
+% Zakres pkt 2.
+
+\subsection{Programowanie dynamiczne}
+% - zasada optymalności Bellmana [Bellman1957], równanie Bellmana, procesy decyzyjne Markowa [SuttonBarto2018]
+% - złożoność, przekleństwo wymiarowości; dlaczego problem strategii ma strukturę odpowiednią dla DP (addytywny koszt stintów)
+
+\subsection{Metody Monte Carlo}
+% - [MetropolisUlam1949], estymacja wartości oczekiwanej, błąd standardowy ~ 1/sqrt(n)
+% - redukcja wariancji: wspólne liczby losowe (CRN)
+% - miary ryzyka: kwantyle, CVaR
+
+\subsection{Symulacja wyścigu i optymalizacja strategii -- przegląd literatury}
+% - Bekker i Lotz [Bekker2009] – symulacja dyskretna zdarzeń dla strategii F1
+% - Heilmeier i in. [Heilmeier2020MC] – symulacja wyścigu z metodami MC (FCY, awarie, start), TUM
+% - Heilmeier i in. [Heilmeier2020VSE] – ,,Virtual Strategy Engineer'' – sieci neuronowe
+% - Piccinotti [Piccinotti2021] – MDP + open loop planning / MCTS; model regresyjny czasu okrążenia, dane Ergast 2014–2019
+% - Msakamali [Msakamali2024] – analiza danych FastF1/strategii
+% - Neumann [Neumann2024] – współprojektowanie konfiguracji i taktyki
+% - TODO: sprawdzić nowsze prace (2025–2026), np. ,,A simulation framework for Formula 1 race strategy based on pit-stop optimization'' (Optimization Online, 2026)
+
+\subsection{Istniejące narzędzia}
+% - narzędzia zespołów (zamknięte), FastF1 (analiza, nie optymalizacja), projekty open-source (np. TUMFTM race-simulation)
+% - tabela porównawcza: metoda / niepewność / dane / dostępność / GUI
+
+\subsection{Wnioski z przeglądu}
+% - luka, którą wypełnia praca: otwarte narzędzie łączące optymalną DP z oceną ryzyka MC i re-planowaniem pod SC

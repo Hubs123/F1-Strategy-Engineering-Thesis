@@ -1,0 +1,82 @@
+{
+  "_opis": "Parametry ORIENTACYJNE (do zastąpienia wartościami z kalibracji FastF1: python -m f1strategy calibrate ...)",
+  "track": {
+    "name": "Sakhir (Bahrain GP)",
+    "total_laps": 57,
+    "base_lap_time": 93.6,
+    "pit_loss": 23.0,
+    "pit_loss_sc_factor": 0.55,
+    "pit_loss_vsc_factor": 0.65,
+    "lap_length_km": 5.412
+  },
+  "compounds": [
+    {
+      "name": "SOFT",
+      "pace_offset": -0.9,
+      "degradation": {
+        "kind": "cliff",
+        "rate": 0.12,
+        "cliff_age": 10,
+        "cliff_coef": 0.02
+      },
+      "category": "SLICK",
+      "max_laps": null
+    },
+    {
+      "name": "MEDIUM",
+      "pace_offset": -0.45,
+      "degradation": {
+        "kind": "cliff",
+        "rate": 0.08,
+        "cliff_age": 16,
+        "cliff_coef": 0.012
+      },
+      "category": "SLICK",
+      "max_laps": null
+    },
+    {
+      "name": "HARD",
+      "pace_offset": 0.0,
+      "degradation": {
+        "kind": "cliff",
+        "rate": 0.055,
+        "cliff_age": 24,
+        "cliff_coef": 0.008
+      },
+      "category": "SLICK",
+      "max_laps": null
+    },
+    {
+      "name": "INTERMEDIATE",
+      "pace_offset": 0.0,
+      "degradation": {
+        "kind": "linear",
+        "rate": 0.05
+      },
+      "category": "INTERMEDIATE",
+      "max_laps": null
+    }
+  ],
+  "car": {
+    "name": "Referencyjny",
+    "pace_offset": 0.0,
+    "fuel_effect_per_lap": 0.06,
+    "fuel_deg_interaction": 0.3
+  },
+  "driver": {
+    "name": "Kierowca",
+    "pace_offset": 0.0,
+    "tyre_management": 1.0,
+    "lap_time_std": 0.35
+  },
+  "events": {
+    "p_safety_car": 0.3,
+    "p_vsc": 0.3,
+    "p_rain": 0.01
+  },
+  "regulations": {
+    "min_dry_compounds": 2,
+    "min_pit_stops": 0,
+    "max_pit_stops": 3
+  }
+}

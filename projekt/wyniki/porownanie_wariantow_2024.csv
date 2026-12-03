@@ -1,0 +1,9 @@
+,A_bazowy,B_przepisy,C_przepisy_priory,D_przepisy_kwadratowy,E_pelny
+wyścigi,13.0,13.0,13.0,13.0,13.0
+zgodność liczby postojów ze stawką [%],84.6,84.6,92.3,69.2,84.6
+zgodność typu strategii ze stawką [%],30.8,30.8,38.5,23.1,30.8
+strategia stawki w top-3 rankingu [%],61.5,61.5,61.5,61.5,46.2
+zgodność typu ze zwycięzcą [%],30.8,30.8,38.5,23.1,38.5
+śr. udział stawki z typem rek. [%],26.1,26.1,30.4,19.3,29.2
+mediana błędu 1. zjazdu [okr.],3.0,3.0,3.0,6.0,4.0
+śr. |błąd czasu| [%],1.6,1.6,1.6,1.6,1.6

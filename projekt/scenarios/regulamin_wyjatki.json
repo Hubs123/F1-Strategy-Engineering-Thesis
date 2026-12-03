@@ -1,0 +1,10 @@
+{
+  "_opis": "Przepisy specyficzne dla wyścigu (nadpisują Regulations). Źródła: FIA/Pirelli – patrz praca, rozdz. 1.",
+  "Monaco Grand Prix": {
+    "2025": {"min_pit_stops": 2}
+  },
+  "Qatar Grand Prix": {
+    "2023": {"max_stint_laps": 18},
+    "2025": {"max_stint_laps": 25}
+  }
+}

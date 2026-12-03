@@ -1,0 +1,18 @@
+GP,lata_kalibracji,SC_w_teście,przepisy_specjalne,rekomendacja,typ_rek,typ_stawki,typ_zwycięzcy,postoje_rek,postoje_stawki,postoje_zwycięzcy,zgodność_postojów_stawka,zgodność_typu_stawka,stawka_w_top3_rankingu,zgodność_typu_zwycięzca,udział_stawki_z_typem_rek,1_zjazd_rek,1_zjazd_zwycięzcy,błąd_1_zjazdu,T_pred_s,T_zwycięzcy_s,błąd_czasu_%
+Japanese,"2023,2024",False,,"2-stop M-M-H [18,36]",2-stop H/M,1-stop H/M,1-stop H/M,2,1,1,False,False,True,False,0.0,18,21.0,3.0,5184.686260130045,4926.983,5.230447519913205
+Bahrain,"2022,2023,2024",True,,"2-stop M-H-H [17,37]",2-stop H/M,2-stop H/M/S,2-stop M/S,2,2,2,True,False,False,False,0.2777777777777778,17,14.0,3.0,5574.686041647118,5739.435,-2.87047345867463
+Saudi Arabian,"2022,2023,2024",True,,1-stop Su-H [8],1-stop H/S,1-stop H/M,1-stop H/M,1,1,1,True,False,True,False,0.0,8,19.0,11.0,4736.8470621444185,4866.758,-2.669352736577026
+Miami,"2022,2023,2024",True,,1-stop M-H [32],1-stop H/M,1-stop H/M,1-stop H/M,1,1,1,True,True,True,True,0.6875,32,33.0,1.0,5339.215146474952,5331.587,0.14307459439284756
+Spanish,"2022,2023,2024",True,,"2-stop M-H-H [20,43]",2-stop H/M,3-stop M/S,3-stop M/S,2,3,3,False,False,False,False,0.0,20,22.0,2.0,5358.61392297322,5577.375,-3.922294574540535
+Austrian,"2022,2023,2024",True,,"2-stop M-M-H [24,48]",2-stop H/M,2-stop H/M,2-stop H/M,2,2,2,True,True,True,True,0.5,24,20.0,4.0,5016.343074337968,5027.693,-0.22574818434682756
+Hungarian,"2022,2023,2024",False,,"2-stop M-M-H [24,48]",2-stop H/M,1-stop H/M,1-stop H/M,2,1,1,False,False,True,False,0.2631578947368421,24,31.0,7.0,5943.520357982972,5721.231,3.885341423602236
+Dutch,"2022,2024",True,,1-stop M-H [31],1-stop H/M,2-stop H/M/S,2-stop H/M,1,2,2,False,False,False,False,0.2,31,23.0,8.0,5523.435695864744,5909.849,-6.538463235444021
+Italian,"2022,2023,2024",False,,1-stop Su-M [22],1-stop M/S,1-stop H/M,1-stop H/M,1,1,1,True,False,True,False,0.13333333333333333,22,37.0,15.0,4521.02881260675,4404.325,2.6497547889120363
+Azerbaijan,"2022,2023,2024",True,,1-stop M-H [19],1-stop H/M,1-stop H/M,1-stop H/M,1,1,1,True,True,True,True,0.8947368421052632,19,40.0,21.0,5573.000855105297,5606.408,-0.595874308375405
+Singapore,"2023,2024",False,,1-stop Su-M [29],1-stop M/S,1-stop H/M,1-stop H/M,1,1,1,True,False,False,False,0.3,29,25.0,4.0,6133.592123229907,6022.367,1.8468672405701407
+United States,"2022,2023,2024",True,,1-stop M-H [28],1-stop H/M,1-stop M/S,1-stop M/S,1,1,1,True,False,False,False,0.05263157894736842,28,33.0,5.0,5635.743904455947,5640.161,-0.0783150612908595
+Mexico City,"2022,2023,2024",True,,1-stop M-H [35],1-stop H/M,1-stop M/S,1-stop M/S,1,1,1,True,False,True,False,0.0,35,34.0,1.0,5878.787627362954,5878.574,0.0036339997243201726
+São Paulo,"2022,2023",True,,"2-stop Su-Su-M [26,51]",2-stop M/S,2-stop M/S,2-stop M/S,2,2,2,True,True,True,True,0.5882352941176471,26,30.0,4.0,5455.151715574814,5521.596,-1.2033528788630188
+Las Vegas,"2023,2024",True,,1-stop M-H [19],1-stop H/M,1-stop H/M,1-stop H/M,1,1,1,True,True,True,True,0.7647058823529411,19,25.0,6.0,4965.732744206642,4868.429,1.9986682399320512
+Qatar,"2023,2024",True,max_stint_laps=25,"2-stop M-H-H [25,41]",2-stop H/M,2-stop H/M,2-stop H/M,2,2,2,True,True,True,True,0.8125,25,7.0,18.0,4948.0884850116545,5078.241,-2.562944826532366
+Abu Dhabi,"2022,2023,2024",False,,1-stop M-H [23],1-stop H/M,1-stop H/M,1-stop H/M,1,1,1,True,True,True,True,0.65,23,23.0,0.0,5229.325630349953,5167.469,1.1970392149416447

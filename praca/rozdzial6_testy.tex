@@ -1,0 +1,148 @@
+\section{Testy systemu i ocena jakości rekomendacji}
+\label{chap:testy}
+% Zakres pkt 10 i 11.
+
+\subsection{Środowisko testowe}
+% sprzęt, system, wersje Python/NumPy/pandas/FastF1
+
+\subsection{Weryfikacja poprawności}
+% testy jednostkowe (pytest): koszt stintu = suma okrążeń, DP = pełny przegląd, DP = ranking sekwencji,
+% MC bez losowości = model deterministyczny, re-planowanie pod SC, przejście na opony przejściowe
+
+\subsection{Walidacja na danych historycznych}
+\label{sec:walidacja}
+% SZKIC (wyniki z: python -m f1strategy validate; pliki w projekt/wyniki/)
+Walidację przeprowadzono bez przecieku danych: dla każdego wyścigu roku testowego scenariusz kalibrowano wyłącznie na wcześniejszych, suchych edycjach tego samego Grand Prix, a rozkład a~priori parametrów mieszanek -- wyłącznie na wyścigach z lat wcześniejszych. Rekomendację programowania dynamicznego porównano z rzeczywistymi strategiami: najczęściej stosowaną w stawce (wśród kierowców, którzy przejechali pełny dystans) oraz strategią zwycięzcy. Wariant modelu wybrano na zbiorze walidacyjnym (sezon 2024, tab.~\ref{tab:wal2024}), a ocenę końcową przeprowadzono na niezależnym zbiorze testowym (sezon 2025, tab.~\ref{tab:test2025}).
+
+\begin{table}[H]
+\centering
+\caption{Wybór wariantu modelu -- zbiór walidacyjny: sezon 2024 (kalibracja 2022--2023)}
+\label{tab:wal2024}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Miernik & A & B & C & D & E \\
+\midrule
+zgodność liczby postojów ze stawką [\%] & 84,6 & 84,6 & 92,3 & 69,2 & 84,6 \\
+zgodność typu strategii ze stawką [\%] & 30,8 & 30,8 & 38,5 & 23,1 & 30,8 \\
+strategia stawki w top-3 rankingu [\%] & 61,5 & 61,5 & 61,5 & 61,5 & 46,2 \\
+udział stawki ze strategią rekomendowaną [\%] & 26,1 & 26,1 & 30,4 & 19,3 & 29,2 \\
+mediana błędu okr. 1. zjazdu [okr.] & 3,0 & 3,0 & 3,0 & 6,0 & 4,0 \\
+średni błąd czasu wyścigu [\%] & 1,6 & 1,6 & 1,6 & 1,6 & 1,6 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\footnotesize{A -- model bazowy (degradacja liniowa); B -- A + przepisy specyficzne dla wyścigu; C -- B + ściąganie oszacowań (empiryczny Bayes); D -- B + degradacja kwadratowa; E -- B + C + D. Liczba wyścigów: 13.}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Ocena końcowa -- zbiór testowy: sezon 2025 (kalibracja 2022--2024)}
+\label{tab:test2025}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Miernik & A & B & C & D & E \\
+\midrule
+zgodność liczby postojów ze stawką [\%] & 70,6 & 76,5 & 76,5 & 76,5 & 70,6 \\
+zgodność typu strategii ze stawką [\%] & 35,3 & 41,2 & 41,2 & 47,1 & 41,2 \\
+strategia stawki w top-3 rankingu [\%] & 64,7 & 64,7 & 64,7 & 64,7 & 70,6 \\
+udział stawki ze strategią rekomendowaną [\%] & 27,4 & 32,2 & 34,2 & 39,0 & 33,6 \\
+mediana błędu okr. 1. zjazdu [okr.] & 4,0 & 4,0 & 6,0 & 5,0 & 6,0 \\
+średni błąd czasu wyścigu [\%] & 2,2 & 2,2 & 2,2 & 2,2 & 2,2 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\footnotesize{A -- model bazowy (degradacja liniowa); B -- A + przepisy specyficzne dla wyścigu; C -- B + ściąganie oszacowań (empiryczny Bayes); D -- B + degradacja kwadratowa; E -- B + C + D. Liczba wyścigów: 17.}
+\end{table}
+
+% TODO (opis wyników):
+% - wariant C wybrany na 2024 (najlepszy w 5 z 6 mierników); na 2025: 76,5% zgodności liczby postojów vs 70,6% (A)
+% - priory pomagają w obu sezonach; model kwadratowy niestabilny (lepszy w 2025, gorszy w 2024) -> wariancja przy małej próbie
+% - mała próba (13/17 wyścigów): 1 wyścig = 6-8 p.p. -> różnice między wariantami nie są istotne statystycznie
+% - główne źródło niezgodności: przecenianie mieszanki SOFT (brak informacji o dostępnych kompletach opon,
+%   ruch na torze, oszczędzanie opon); przykład pozytywny: Katar 2025 dzięki limitowi 25 okr./komplet
+% - błąd czasu (~2%) wynika głównie z porównania ,,średniego samochodu'' z poprzednich lat ze zwycięzcą
+
+\subsection{Porównanie modeli degradacji opon}
+\label{sec:wyniki_hier}
+% Wyniki z: python scripts/porownanie_modeli_degradacji.py (projekt/wyniki/modele_degradacji_*.csv)
+\begin{table}[H]
+\centering
+\caption{Predykcja czasów okrążeń w sezonie niewykorzystanym do kalibracji -- błąd średniokwadratowy zmian czasu w obrębie wyścigu kierowcy}
+\label{tab:rmse_modele}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{2024 (13 torów)} & \multicolumn{2}{c}{2025 (18 torów)} \\
+Model & RMSE [s] & mediana [s] & RMSE [s] & mediana [s] \\
+\midrule
+tylko paliwo (bez opon) & 0,746 & 0,701 & 0,745 & 0,705 \\
+osobny dla toru & 0,654 & 0,647 & 0,972 & 0,613 \\
+osobny dla toru + priory & 0,650 & 0,645 & 1,009 & 0,613 \\
+dwupoziomowy & 0,647 & 0,647 & 0,646 & 0,573 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% TODO (opis):
+% - dwupoziomowy lepszy na 10/13 torach (2024) i 14/18 (2025); poprawa względem modelu bez opon ok. 13% w obu latach
+% - kalibracja osobna dla toru w 2025 gorsza niż model bez opon: USA (RMSE 3,0 s) i Austria (1,0 s) – oszacowania
+%   mieszanek z małą liczbą danych; bez tych torów oba podejścia praktycznie równe (mediany 0,58 vs 0,60 s)
+% - wniosek: główna zaleta modelu dwupoziomowego to odporność i fizycznie sensowna kolejność mieszanek
+% - walidacja strategii: różnice w granicach 1–2 wyścigów (2024: lepszy w 4/6 miernikach, 2025: równy/gorszy)
+% - Monza, Suzuka 2025: model bez opon najlepszy – zmiany toru między sezonami (np. nowa nawierzchnia Monzy 2024)
+
+\subsection{Uwzględnienie neutralizacji w optymalizacji}
+\label{sec:wyniki_sdp}
+% Wyniki z: python scripts/sc_experiment.py (projekt/wyniki/sc_stochastyczne_dp.csv)
+\begin{table}[H]
+\centering
+\caption{Stochastyczne DP a deterministyczne DP z re-planowaniem -- Monte Carlo, 2000 wyścigów, wspólne liczby losowe (wyniki wstępne: $p_{\mathrm{SC},1}=0{,}1$ przyjęte)}
+\label{tab:sdp}
+\scriptsize
+\begin{tabular}{@{}llllrr@{}}
+\toprule
+GP & wariant & plan DP det. & plan nominalny DP stoch. & zysk [s] & 95\% PU [s] \\
+\midrule
+Italian & z danych & 1-stop Su-M [21] & 1-stop Su-M [21] & 0,00 & [0,00; 0,00] \\
+Italian & P(SC)=0,9 & 1-stop Su-M [21] & 1-stop Su-M [21] & -0,00 & [-0,02; 0,01] \\
+Italian & P(SC)=0,9, postój 30 s & 1-stop Su-M [21] & 1-stop Su-M [21] & 0,44 & [0,34; 0,54] \\
+Bahrain & z danych & 2-stop M-M-H [19,38] & 2-stop H-M-M [20,39] & 0,10 & [-0,06; 0,27] \\
+Bahrain & P(SC)=0,9 & 2-stop M-M-H [19,38] & 2-stop H-M-M [21,40] & 0,61 & [0,37; 0,86] \\
+Bahrain & P(SC)=0,9, postój 30 s & 2-stop M-M-H [19,38] & 1-stop H-M [30] & 2,41 & [2,02; 2,79] \\
+Singapore & z danych & 1-stop Su-M [32] & 1-stop Su-M [32] & 0,08 & [0,00; 0,16] \\
+Singapore & P(SC)=0,9 & 1-stop Su-M [32] & 1-stop Su-M [32] & 0,51 & [0,39; 0,64] \\
+Singapore & P(SC)=0,9, postój 30 s & 1-stop Su-M [32] & 1-stop Su-M [32] & 0,57 & [0,42; 0,71] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% TODO (opis):
+% - przy parametrach z danych zysk stochastycznego DP jest mały (0-0,1 s): re-planowanie DP jest bliskie optimum
+% - zysk rośnie z P(SC) i stratą na postój; Bahrajn, P(SC)=0,9, postój 30 s: zmiana z 2 na 1 postój
+%   (oczekiwanie na tańszy zjazd pod SC), zysk 2,4 s [2,0; 2,8] – istotny statystycznie
+% - re-planowanie vs plan sztywny: 0,5-3,3 s – większość wartości daje sama reakcja na SC
+% - po ponownym pobraniu danych (kolumna Neutralizacje) – P(SC na starcie) i czas trwania z danych
+
+\subsection{Porównanie strategii w wybranych scenariuszach}
+% Monza (niska degradacja, 1 postój) vs Bahrajn (wysoka degradacja, 2 postoje) vs tor uliczny (wysokie P(SC))
+% tabela ryzyka + histogramy; porównanie polityk: plan sztywny / reguła SC / DP re-planowanie
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Figures/wyniki/ranking_strategii.pdf}
+    \caption{Ranking typów strategii dla scenariusza Monza (parametry orientacyjne -- do zastąpienia wynikami kalibracji)}
+    \label{fig:ranking}
+\end{figure}
+
+\subsection{Stabilność, odporność i czas obliczeń}
+% błąd standardowy vs liczba symulacji; zmiana ziarna; analiza wrażliwości (pit loss, degradacja, paliwo);
+% czasy: DP, ranking, MC (n = 500/1000/5000)
+
+\subsection{Analiza wyników}
+
+\section{Analiza aspektów prawnych}
+% - licencja kodu (MIT – open-source), licencje bibliotek (FastF1 – MIT, NumPy/pandas – BSD)
+% - dane: FastF1 korzysta z publicznego serwisu live timing F1 – nieoficjalne, do użytku niekomercyjnego;
+%   znaki towarowe Formula 1/FIA – zaznaczyć brak powiązania z FOM/FIA
+% - RODO: dane kierowców to dane osób publicznych w kontekście sportowym (wyniki) – krótko

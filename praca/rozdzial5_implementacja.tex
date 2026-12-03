@@ -1,0 +1,36 @@
+\section{Implementacja systemu}
+\label{chap:implementacja}
+% Zakres pkt 8 i 9.
+
+\subsection{Struktura projektu}
+% drzewo katalogów pakietu f1strategy (models, degradation, laptime, optimizer, montecarlo,
+% policies, metrics, sensitivity, data/, cli, gui/) + opis odpowiedzialności modułów
+
+\subsection{Pozyskiwanie i przetwarzanie danych}
+% FastF1: cache, ładowanie sesji, czyszczenie okrążeń, estymacja straty pit stopu i neutralizacji
+% listing: clean_laps()
+
+\subsection{Implementacja programowania dynamicznego}
+% wektoryzacja po długości stintu (NumPy), kanoniczne stany mieszanek, rekonstrukcja ścieżki
+% listing: DPOptimizer._build()
+
+\subsection{Implementacja symulatora Monte Carlo}
+% RaceSample, simulate() – od startu lub od dowolnego stanu (StartState), polityki, cache modelu dla realizacji
+
+\subsection{Tryb w trakcie wyścigu i scenariusze co-jeśli}
+% live.py: LiveAdvisor – opcje z DP od bieżącego stanu (stint_value), MC pozostałej części wyścigu,
+%   estymacja mnożnika degradacji z obserwowanych okrążeń (MNK)
+% whatif.py: wymuszone zdarzenia, optimum z wiedzą z góry = stochastyczne DP ze znanym przebiegiem stanu toru
+
+\subsection{Interfejs użytkownika}
+% GUI (Streamlit, gui/app.py; logika w gui/core.py – testowalna bez Streamlit):
+% panel boczny: źródło parametrów (kalibracja z danych FastF1 / scenariusz JSON), parametry wyścigu,
+%   zdarzenia losowe, regulamin, pula opon, parametry Monte Carlo
+% zakładki – przed wyścigiem: Rekomendacja (DP + plan uwzględniający SC i okno zjazdu pod SC), Ranking,
+%   Monte Carlo i ryzyko, Co jeśli (scenariusze + przegląd momentu SC), Pojedynek/undercut, Wrażliwość, Model opon
+% zakładka – w trakcie wyścigu: wprowadzenie bieżącej sytuacji, ocena opcji, aktualizacja degradacji
+% zrzuty ekranu każdej zakładki
+
+\subsection{Prezentacja wyników}
+% rekomendowana strategia (wykres stintów), okrążenia zjazdów, mieszanki, tabela ryzyka, histogram MC,
+% wykres wrażliwości

@@ -1,0 +1,9 @@
+,wszystkie,bez SC/VSC,z SC/VSC
+wyścigi,17.0,5.0,12.0
+zgodność liczby postojów ze stawką [%],76.47,60.0,83.33
+zgodność typu strategii ze stawką [%],41.18,20.0,50.0
+strategia stawki w top-3 rankingu [%],70.59,80.0,66.67
+zgodność typu ze zwycięzcą [%],41.18,20.0,50.0
+śr. udział stawki z typem rek. [%],36.03,26.93,39.82
+mediana błędu 1. zjazdu [okr.],4.0,4.0,4.5
+śr. |błąd czasu| [%],2.21,2.96,1.9

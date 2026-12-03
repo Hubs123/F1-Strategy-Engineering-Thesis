@@ -1,0 +1,35 @@
+\section{Problem planowania strategii pit stopów w Formule 1}
+\label{chap:problem}
+% Zakres pkt 1. Cel rozdziału: czytelnik spoza F1 ma zrozumieć, CZEMU strategia jest problemem optymalizacyjnym z niepewnością.
+
+\subsection{Wyścig Formuły 1 jako problem decyzyjny}
+% - format weekendu, długość wyścigu (~305 km), liczba okrążeń, czas łączny jako kryterium (uproszczenie: pozycja vs czas)
+% - stratedzy, pit wall – rys. z prezentacji (źródło [2] z prezentacji)
+
+\subsection{Ogumienie i jego degradacja}
+% - mieszanki C1–C6, nominacja SOFT/MEDIUM/HARD na weekend, INTERMEDIATE, WET (Pirelli)
+% - zjawiska: zużycie mechaniczne, degradacja termiczna, ,,klif'' opony, graining/blistering
+% - kompromis: tempo vs trwałość -> główne źródło decyzji
+% - rys.: degradacja dla wybranego GP z danych FastF1 (box plot z tyres.py)
+
+\subsection{Pit stop i strata czasu w alei serwisowej}
+% - limit prędkości w pit lane, czas postoju ~2-3 s, łączna strata 18–30 s zależnie od toru
+% - undercut / overcut (opisowo – poza zakresem modelu)
+
+\subsection{Wpływ masy paliwa}
+% - brak tankowania od 2010; spadek masy w trakcie wyścigu; efekt ~0,03 s/kg -> ~0,06 s/okr.
+% - interakcja paliwo × zużycie opon
+
+\subsection{Regulamin sportowy}
+% - obowiązek użycia dwóch różnych mieszanek slick w suchym wyścigu; zniesienie przy użyciu opon deszczowych
+% - przypadki szczególne (np. dwa obowiązkowe postoje w GP Monako 2025)
+% - przepisy 2026 – co się zmienia dla strategii [FIA2026]
+
+\subsection{Źródła niepewności}
+% - Safety Car, VSC, czerwona flaga – statystyki z danych (P(SC) dla torów)
+% - opady deszczu, zmiana warunków
+% - zmienność degradacji, temperatura toru, ruch na torze, nieudane postoje
+
+\subsection{Sformułowanie problemu}
+% Formalnie: dana jest liczba okrążeń N, zbiór mieszanek C, ... -> wybór sekwencji (c_1, L_1), ..., (c_K, L_K) minimalizującej E[T]
+% zapowiedź: część deterministyczna -> DP; niepewność -> MC (rozdz. 4)

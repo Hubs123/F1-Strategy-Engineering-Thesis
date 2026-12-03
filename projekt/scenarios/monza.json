@@ -1,0 +1,82 @@
+{
+  "_opis": "Parametry ORIENTACYJNE (do zastąpienia wartościami z kalibracji FastF1: python -m f1strategy calibrate ...)",
+  "track": {
+    "name": "Monza (Italian GP)",
+    "total_laps": 53,
+    "base_lap_time": 80.2,
+    "pit_loss": 24.0,
+    "pit_loss_sc_factor": 0.55,
+    "pit_loss_vsc_factor": 0.65,
+    "lap_length_km": 5.793
+  },
+  "compounds": [
+    {
+      "name": "SOFT",
+      "pace_offset": -0.55,
+      "degradation": {
+        "kind": "cliff",
+        "rate": 0.07,
+        "cliff_age": 12,
+        "cliff_coef": 0.01
+      },
+      "category": "SLICK",
+      "max_laps": null
+    },
+    {
+      "name": "MEDIUM",
+      "pace_offset": -0.25,
+      "degradation": {
+        "kind": "cliff",
+        "rate": 0.045,
+        "cliff_age": 22,
+        "cliff_coef": 0.006
+      },
+      "category": "SLICK",
+      "max_laps": null
+    },
+    {
+      "name": "HARD",
+      "pace_offset": 0.0,
+      "degradation": {
+        "kind": "cliff",
+        "rate": 0.03,
+        "cliff_age": 32,
+        "cliff_coef": 0.004
+      },
+      "category": "SLICK",
+      "max_laps": null
+    },
+    {
+      "name": "INTERMEDIATE",
+      "pace_offset": 0.0,
+      "degradation": {
+        "kind": "linear",
+        "rate": 0.05
+      },
+      "category": "INTERMEDIATE",
+      "max_laps": null
+    }
+  ],
+  "car": {
+    "name": "Referencyjny",
+    "pace_offset": 0.0,
+    "fuel_effect_per_lap": 0.06,
+    "fuel_deg_interaction": 0.3
+  },
+  "driver": {
+    "name": "Kierowca",
+    "pace_offset": 0.0,
+    "tyre_management": 1.0,
+    "lap_time_std": 0.35
+  },
+  "events": {
+    "p_safety_car": 0.35,
+    "p_vsc": 0.3,
+    "p_rain": 0.05
+  },
+  "regulations": {
+    "min_dry_compounds": 2,
+    "min_pit_stops": 0,
+    "max_pit_stops": 3
+  }
+}

@@ -1,0 +1,30 @@
+\section*{Cel i zakres pracy}
+\addcontentsline{toc}{section}{Cel i zakres pracy}
+\label{chap:cel}
+
+\subsection*{Cel pracy}
+Celem pracy jest zaprojektowanie i implementacja prototypowego systemu wspomagania decyzji, który dla zadanych parametrów wyścigu Formuły~1 wyznacza strategię pit stopów -- liczbę postojów, okrążenia zjazdów oraz kolejność mieszanek ogumienia -- minimalizującą przewidywany łączny czas przejazdu, a następnie ocenia ryzyko tej strategii w warunkach niepewności przebiegu wyścigu. Optymalizacja deterministyczna realizowana jest metodą programowania dynamicznego, a ocena odporności rekomendacji na zdarzenia losowe (neutralizacje, opady deszczu, zmienność degradacji opon) -- symulacją Monte Carlo.
+
+\subsection*{Mierniki realizacji celu}
+Stopień realizacji celu oceniany będzie na podstawie mierzalnych kryteriów, niezależnych od subiektywnej opinii użytkownika:
+\begin{enumerate}
+    \item \textbf{Poprawność optymalizacji} -- zgodność wyniku programowania dynamicznego z~pełnym przeglądem przestrzeni strategii dla instancji, w których przegląd jest wykonalny (oczekiwana zgodność 100\%).
+    \item \textbf{Dokładność predykcji czasu wyścigu} -- błąd względny $|\hat T - T|/T$ [\%] przewidywanego czasu wyścigu względem rzeczywistego czasu kierowców w wybranych wyścigach historycznych (dane FastF1).
+    \item \textbf{Trafność rekomendacji} -- odsetek wyścigów, w których rekomendowana liczba postojów i sekwencja mieszanek pokrywa się z~rzeczywiście zastosowaną przez czołowych kierowców; odległość rekomendowanych okrążeń zjazdów od rzeczywistych [okr.].
+    \item \textbf{Ocena ryzyka} -- wartość oczekiwana, odchylenie standardowe, kwantyle oraz CVaR rozkładu czasu wyścigu, prawdopodobieństwo, że strategia okaże się najlepsza, oraz średni ,,żal'' względem najlepszej strategii w danej realizacji.
+    \item \textbf{Stabilność i odporność} -- zmienność rekomendacji przy zmianie ziarna generatora i liczby symulacji oraz zakres zmian parametrów (strata na pit stop, tempo degradacji, efekt paliwa), w którym rekomendowany typ strategii pozostaje niezmienny.
+    \item \textbf{Czas obliczeń} -- czas wyznaczenia rekomendacji po zmianie parametrów wyścigu poniżej 10~s na typowym komputerze osobistym.
+\end{enumerate}
+
+\subsection*{Zakres pracy}
+Zgodnie z kartą tematu pracy zakres obejmuje:
+\begin{enumerate}
+    \item analizę problemu planowania strategii pit stopów, z uwzględnieniem wpływu momentu zjazdu, rodzaju ogumienia, stopnia zużycia opon i warunków na torze (rozdział~\ref{chap:problem}),
+    \item przegląd metod optymalizacyjnych i symulacyjnych stosowanych w sportach motorowych, ze szczególnym uwzględnieniem programowania dynamicznego i symulacji Monte Carlo (rozdział~\ref{chap:przeglad}),
+    \item określenie wymagań funkcjonalnych i technicznych systemu oraz opracowanie modelu danych opisującego tor, samochód, kierowcę, mieszanki opon i przebieg wyścigu (rozdział~\ref{chap:wymagania}),
+    \item opracowanie modelu wyścigu, zastosowanie programowania dynamicznego do wyznaczania strategii oraz symulacji Monte Carlo do uwzględnienia niepewności (rozdział~\ref{chap:model}),
+    \item implementację prototypu umożliwiającego definiowanie parametrów, przeprowadzanie symulacji i porównywanie strategii wraz ze sposobem prezentacji wyników (rozdział~\ref{chap:implementacja}),
+    \item testy dla wybranych scenariuszy wyścigowych, ocenę jakości rekomendacji oraz analizę ograniczeń rozwiązania (rozdział~\ref{chap:testy} i podsumowanie).
+\end{enumerate}
+
+Interakcja z rywalami na torze (brudne powietrze, wyprzedzanie, efekt \textit{undercut}/\textit{overcut}) uwzględniona jest w uproszczonym modelu pojedynku dwóch samochodów; pełna symulacja całej stawki pozostaje poza zakresem pracy, podobnie jak optymalizacja ustawień samochodu oraz wykorzystanie danych telemetrycznych niedostępnych publicznie.

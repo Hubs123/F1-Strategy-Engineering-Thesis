@@ -1,0 +1,75 @@
+{
+  "_opis": "Kalibracja łączna (efekty stałe kierowca×wyścig) z danych FastF1",
+  "track": {
+    "name": "Monza",
+    "total_laps": 53,
+    "base_lap_time": 81.752,
+    "pit_loss": 25.45,
+    "pit_loss_sc_factor": 0.55,
+    "pit_loss_vsc_factor": 0.65
+  },
+  "compounds": [
+    {
+      "name": "SOFT",
+      "pace_offset": -0.2488,
+      "degradation": {
+        "kind": "linear",
+        "rate": 0.026784384510347675
+      },
+      "category": "SLICK",
+      "max_laps": 25
+    },
+    {
+      "name": "MEDIUM",
+      "pace_offset": 0.1091,
+      "degradation": {
+        "kind": "linear",
+        "rate": 0.025245701650078473
+      },
+      "category": "SLICK",
+      "max_laps": 40
+    },
+    {
+      "name": "HARD",
+      "pace_offset": 0.0,
+      "degradation": {
+        "kind": "linear",
+        "rate": 0.03574677219988012
+      },
+      "category": "SLICK",
+      "max_laps": 45
+    },
+    {
+      "name": "INTERMEDIATE",
+      "pace_offset": 0.0,
+      "degradation": {
+        "kind": "linear",
+        "rate": 0.05
+      },
+      "category": "INTERMEDIATE",
+      "max_laps": null
+    }
+  ],
+  "car": {
+    "name": "Średnia stawki",
+    "pace_offset": 0.0,
+    "fuel_effect_per_lap": 0.0505,
+    "fuel_deg_interaction": 0.0
+  },
+  "driver": {
+    "name": "Kierowca",
+    "pace_offset": 0.0,
+    "tyre_management": 1.0,
+    "lap_time_std": 0.562
+  },
+  "events": {
+    "p_safety_car": 0.25,
+    "p_vsc": 0.25,
+    "p_rain": 0.0
+  },
+  "regulations": {
+    "min_dry_compounds": 2,
+    "min_pit_stops": 0,
+    "max_pit_stops": 3
+  }
+}

@@ -1,0 +1,10 @@
+,2024,2024,2024,2025,2025,2025
+,osobny dla toru,osobny dla toru + priory,dwupoziomowy,osobny dla toru,osobny dla toru + priory,dwupoziomowy
+wyścigi,13.0,13.0,13.0,17.0,17.0,17.0
+zgodność liczby postojów ze stawką [%],84.62,92.31,84.62,76.47,76.47,76.47
+zgodność typu strategii ze stawką [%],46.15,46.15,53.85,41.18,41.18,41.18
+strategia stawki w top-3 rankingu [%],84.62,84.62,92.31,64.71,70.59,64.71
+zgodność typu ze zwycięzcą [%],46.15,53.85,61.54,41.18,41.18,41.18
+śr. udział stawki z typem rek. [%],36.23,38.4,42.67,36.03,36.03,32.45
+mediana błędu 1. zjazdu [okr.],3.0,3.0,3.0,4.0,4.0,5.0
+śr. |błąd czasu| [%],1.62,1.61,1.65,2.2,2.21,2.23

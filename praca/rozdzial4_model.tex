@@ -1,0 +1,137 @@
+\section{Model wyścigu i metody wyznaczania strategii}
+\label{chap:model}
+% Zakres pkt 4, 6, 7. Szkic matematyczny zgodny z implementacją (pakiet f1strategy).
+% Wzory są gotowe; brakuje opisu słownego, uzasadnień i rysunków.
+
+\subsection{Model czasu okrążenia}
+\label{sec:laptime}
+Niech $N$ oznacza liczbę okrążeń wyścigu, $\mathcal{C}$ -- zbiór dostępnych mieszanek, a $a \in \{0, 1, \ldots\}$ -- liczbę okrążeń przejechanych wcześniej na danym komplecie opon ($a=0$ dla nowej opony). Czas $i$-tego okrążenia przejechanego mieszanką $c$ w warunkach $w$ modelowany jest jako
+\begin{equation}
+    t(i, c, a, w) = t_0 + o_{\mathrm{car}} + o_{\mathrm{drv}} + o_c + m_{\mathrm{drv}}\, d_c(a)\left(1 + \kappa\,\frac{N-i}{N}\right) + g\,(N - i) + p_c(w),
+    \label{eq:laptime}
+\end{equation}
+\myequations{Model czasu okrążenia}
+gdzie $t_0$ -- czas okrążenia bez paliwa na nowej oponie referencyjnej, $o_{\mathrm{car}}, o_{\mathrm{drv}}$ -- względne tempo samochodu i kierowcy, $o_c$ -- różnica tempa mieszanki $c$, $d_c(a)$ -- funkcja degradacji ($d_c(0)=0$), $m_{\mathrm{drv}}$ -- współczynnik oszczędzania opon przez kierowcę, $g$ -- zysk czasu z każdego spalonego okrążenia paliwa, $\kappa$ -- współczynnik interakcji masy paliwa z degradacją, $p_c(w)$ -- kara za mieszankę niedopasowaną do warunków.
+% TODO: uzasadnić każdy składnik (literatura: Heilmeier2020MC), pokazać, że bez kappa koszt nie zależy od kolejności stintów.
+
+\subsection{Modele degradacji ogumienia}
+Rozważane są cztery postaci funkcji degradacji:
+\begin{align}
+    d^{\mathrm{lin}}(a) &= k\,a, \\
+    d^{\mathrm{kw}}(a) &= k\,a + q\,a^2, \\
+    d^{\mathrm{klif}}(a) &= k\,a + q\,\max(0,\, a - a^\ast)^2, \\
+    d^{\mathrm{exp}}(a) &= A\left(e^{b a} - 1\right).
+\end{align}
+\myequations{Modele degradacji ogumienia}
+
+\subsubsection{Estymacja parametrów}
+Dla obserwacji z wielu stintów (różni kierowcy, samochody, stan toru) przyjęto model z efektami stałymi stintu:
+\begin{equation}
+    y_{jl} = \alpha_j + d(a_{jl};\theta) + \varepsilon_{jl},
+\end{equation}
+\myequations{Model z efektami stałymi stintu}
+gdzie $y_{jl}$ jest czasem $l$-tego okrążenia stintu $j$ skorygowanym o masę paliwa, $\alpha_j$ -- tempem bazowym stintu. Dla modeli liniowych względem parametrów efekty $\alpha_j$ eliminuje się transformacją \textit{within} (odjęciem średnich w stintach) i stosuje metodę najmniejszych kwadratów; parametry nieliniowe ($a^\ast$, $b$) wyznacza się przeszukiwaniem siatki. Model wybierany jest kryterium informacyjnym BIC.
+% TODO: tabela porównawcza modeli (RMSE/AIC/BIC) dla kilku torów – generuje: f1strategy calibrate.
+% TODO: opisać czyszczenie danych: zielona flaga, bez okr. in/out, filtr ruchu 107%, wyścigi suche.
+
+\subsubsection{Model dwupoziomowy: globalny profil mieszanek i mnożnik zużycia toru}
+\label{sec:hier}
+Kalibracja osobna dla każdego toru korzysta z kilku edycji wyścigu, a wybór mieszanki nie jest losowy -- w danych 2022--2025 aż 53\% stintów na mieszance MEDIUM to pierwsze stinty (ruch na torze, oszczędzanie opon), wobec 12\% dla HARD. Na części torów prowadzi to do niefizycznych oszacowań, np. nowej mieszanki MEDIUM wolniejszej od HARD. Analiza oszacowań dla 25 torów wykazała jednocześnie, że degradacje mieszanek są silnie skorelowane między torami (współczynnik korelacji 0{,}73--0{,}78), a przeliczenie degradacji na procent czasu okrążenia nie zmniejsza zmienności między torami (korelacja degradacji z długością okrążenia 0{,}3). Tor ,,skaluje'' więc zużycie wszystkich mieszanek. Stąd model dwupoziomowy:
+\begin{equation}
+    t_l = \beta_{d,r} + o_c + s_{\mathrm{tor}}\,\kappa_c\,a_l + g_{\mathrm{tor}}\,(N - i_l) + \varepsilon_l ,
+\end{equation}
+\myequations{Model dwupoziomowy degradacji opon}
+w którym różnice tempa mieszanek $o_c$ i profil degradacji $\kappa_c$ ($\kappa_{\mathrm{MEDIUM}}=1$) są wspólne dla wszystkich torów, a każdy tor ma jeden mnożnik zużycia opon $s_{\mathrm{tor}}$ oraz efekt paliwa $g_{\mathrm{tor}}$. Iloczyn $s\,\kappa$ jest dwuliniowy, dlatego parametry wyznaczane są naprzemiennymi najmniejszymi kwadratami: przy ustalonym $\kappa$ model jest liniowy względem $(o, s, g)$, a przy ustalonym $s$ -- względem $(o, \kappa, g)$; każdy krok nie zwiększa sumy kwadratów reszt. Na danych 2022--2025 (74 tys. okrążeń) procedura zbiega w 5 iteracjach (ok. 6~s), dając $o_{\mathrm{SOFT}} = -0{,}21$~s, $o_{\mathrm{MEDIUM}} = -0{,}07$~s względem HARD.
+% TODO: wykres mnożników torów (hm.table()); dyskusja płaskiego profilu kappa (S:M:H = 1,08:1:0,89)
+%       – prawdopodobnie efekt selekcji (SOFT w krótkich stintach); porównanie z mediana per tor 1,6:1,35:1
+% Weryfikacja: dane syntetyczne – parametry odtwarzane z błędem < 5% (test).
+
+\subsection{Koszt stintu w czasie stałym}
+Oznaczmy sumy skumulowane $D_c(k) = \sum_{a=0}^{k-1} d_c(a)$, $\tilde D_c(k) = \sum_{a=0}^{k-1} a\, d_c(a)$ oraz $F(k)=\sum_{i=1}^{k} g(N-i)$. Łączny czas stintu mieszanką $c$, rozpoczętego na okrążeniu $s$ oponą w wieku $a_0$ i trwającego $L$ okrążeń, wynosi
+\begin{equation}
+    \begin{aligned}
+    C(c, s, L, a_0) = {} & L\,(t_0' + o_c + p_c) + F(s+L-1) - F(s-1) \\
+    & + \left(1 + \kappa\frac{N-s+a_0}{N}\right)\bigl[D_c(a_0+L) - D_c(a_0)\bigr]
+      - \frac{\kappa}{N}\bigl[\tilde D_c(a_0+L) - \tilde D_c(a_0)\bigr],
+    \end{aligned}
+    \label{eq:stintcost}
+\end{equation}
+\myequations{Koszt stintu}
+gdzie $t_0' = t_0 + o_{\mathrm{car}} + o_{\mathrm{drv}}$ (dla czytelności przyjęto $m_{\mathrm{drv}}=1$), co pozwala obliczać koszt dowolnego stintu w czasie $O(1)$ po jednorazowym przygotowaniu tablic.
+
+\subsection{Programowanie dynamiczne}
+\label{sec:dp}
+Stan procesu w chwili rozpoczęcia nowego stintu opisuje trójka $(i, s, k)$: numer okrążenia $i$, zbiór $s$ użytych mieszanek (w postaci kanonicznej -- po spełnieniu wymogu regulaminowego stan jest ,,spełniony'') oraz liczba wykonanych postojów $k$. Funkcja wartości spełnia równanie Bellmana
+\begin{equation}
+    V(i, s, k) = \min_{c \in \mathcal{C},\; 1 \le L \le N-i+1}
+    \begin{cases}
+        C(c, i, L, 0) + P + V(i+L,\, s \oplus c,\, k+1), & i + L \le N,\\
+        C(c, i, L, 0) + \Phi(s \oplus c, k), & i + L = N+1,
+    \end{cases}
+    \label{eq:bellman}
+\end{equation}
+\myequations{Równanie Bellmana dla strategii pit stopów}
+gdzie $P$ -- strata czasu na postój, a $\Phi(s, k) = 0$ dla strategii zgodnej z regulaminem i $+\infty$ w przeciwnym razie. Optymalny czas wyścigu to $V(1, \emptyset, 0)$; strategię odtwarza się z zapamiętanych argumentów minimum. Złożoność obliczeniowa wynosi $O(N^2 |\mathcal{C}|\,|S|\,K)$.
+% TODO: druga formuła – DP dla ustalonej sekwencji mieszanek (ranking typów strategii) – optimize_sequence().
+% TODO: dowód/argument poprawności + weryfikacja z pełnym przeglądem (rozdz. 6).
+
+\subsubsection{Re-planowanie w trakcie wyścigu}
+Tablice $V$ pozwalają w czasie $O(N)$ wyznaczyć decyzję z dowolnego stanu w trakcie wyścigu (bieżąca mieszanka $c$, wiek $a$, okrążenie $i$): porównuje się kontynuację stintu o $L \ge 1$ okrążeń z natychmiastowym zjazdem, przy czym strata na postój w bieżącym okrążeniu może być zmniejszona (neutralizacja: $P_{\mathrm{SC}} = \beta_{\mathrm{SC}} P$).
+
+\subsection{Stochastyczne programowanie dynamiczne z neutralizacjami}
+\label{sec:sdp}
+Deterministyczne programowanie dynamiczne (podrozdz.~\ref{sec:dp}) planuje wyścig tak, jakby neutralizacja nie miała nastąpić; na wyjazd samochodu bezpieczeństwa reaguje dopiero re-planowanie. Prawdopodobieństwo neutralizacji wpływa jednak na decyzje już przed jej wystąpieniem -- np. opłaca się wydłużyć stint w oczekiwaniu na tańszy postój pod SC. Dlatego stan toru $\sigma \in \{\mathrm{G}, \mathrm{VSC}, \mathrm{SC}\}$ modelowany jest łańcuchem Markowa:
+\begin{equation}
+    \mathbf{P}_i = \begin{bmatrix}
+        1-h_{\mathrm{SC}}-h_{\mathrm{VSC}} & h_{\mathrm{VSC}} & h_{\mathrm{SC}} \\
+        1-q_{\mathrm{VSC}} & q_{\mathrm{VSC}} & 0 \\
+        1-q_{\mathrm{SC}} & 0 & q_{\mathrm{SC}}
+    \end{bmatrix},
+    \qquad q = 1 - \frac{1}{\bar d},
+\end{equation}
+\myequations{Macierz przejść stanu toru}
+gdzie $h$ -- hazard neutralizacji na okrążenie, $\bar d$ -- średni czas jej trwania, a stan 1.~okrążenia losowany jest osobno (kolizje na starcie, $p_{\mathrm{SC},1}$); hazard na pozostałych okrążeniach dobierany jest tak, by $1 - p_{\mathrm{SC}} = (1 - p_{\mathrm{SC},1})(1-h_{\mathrm{SC}})^{N-1}$.
+
+Stanem decyzyjnym na końcu okrążenia $i$ jest $x = (t, a, s, \sigma)$: typ bieżącego kompletu, jego wiek, wektor użytych kompletów i stan toru. Wartość oczekiwana pozostałego czasu wyścigu spełnia równanie Bellmana
+\begin{align}
+    W_i(t, a, s, \sigma) &= \min\Bigl\{ K_i(t, a, s, \sigma),\;\; P(\sigma) + \min_{t'} K_i(t', a_{t'}, s + e_{t'}, \sigma) \Bigr\}, \\
+    K_i(t, a, s, \sigma) &= \sum_{\sigma'} \mathbf{P}_{i}(\sigma, \sigma') \Bigl[ \tau_{i+1}(t, a, \sigma') + W_{i+1}(t, a', s, \sigma') \Bigr],
+\end{align}
+\myequations{Równanie Bellmana stochastycznego DP}
+gdzie $\tau$ -- czas okrążenia (pod neutralizacją ograniczony od dołu jej tempem), $a' = a+1$ na zielonej fladze i $a'=a$ pod neutralizacją, $P(\sigma)$ -- strata na postój zależna od stanu toru. Rozwiązaniem jest \emph{polityka} optymalna w sensie wartości oczekiwanej, a nie pojedynczy plan; jej przebieg przy braku neutralizacji nazywany jest planem nominalnym, a zbiór okrążeń, na których w razie SC należy zjechać -- oknem zjazdu pod SC. Obliczenia są zwektoryzowane względem wieku opony i stanów puli kompletów; rozwiązanie zajmuje ok. 0,01~s.
+% TODO: uproszczenia – czas trwania geometryczny (w MC jednostajny), deszcz obsługuje DP deterministyczne.
+% Weryfikacja: dla p_SC = p_VSC = 0 wynik identyczny z DP deterministycznym (test).
+
+\subsection{Pula kompletów opon}
+\label{sec:pula}
+% Regulamin: 13 kompletów suchych na weekend (2 HARD, 3 MEDIUM, 8 SOFT); nowe SOFT zużywane w kwalifikacjach.
+% Dane 2022--2025: ok. 46\% stintów wyścigowych na SOFT jedzie się na kompletach używanych (mediana 4 okr.),
+% dla HARD/MEDIUM ok. 17\%.
+Pulę kompletów dostępnych na wyścig opisują typy $t=(c_t, a_t, n_t)$: mieszanka, wiek startowy i liczba sztuk. Stanem programowania dynamicznego jest wektor $s=(s_1,\ldots,s_T)$ liczby użytych kompletów każdego typu; z niego wynika zbiór użytych mieszanek oraz liczba postojów $k=\sum_t s_t-1$:
+\begin{equation}
+    V(i, s) = \min_{t:\, s_t < n_t,\; L} \Bigl[ C(c_t, i, L, a_t) + P + V(i+L,\, s + e_t) \Bigr].
+\end{equation}
+\myequations{Równanie Bellmana z pulą kompletów opon}
+% TODO: tabela wpływu puli na walidację (warianty F, G w projekt/wyniki/).
+
+\subsection{Model pojedynku z rywalem (undercut i overcut)}
+\label{sec:duel}
+% Dwa samochody, wspólne zdarzenia losowe, niezależny szum okrążeń.
+% Brudne powietrze: strata $\delta$ s/okr. przy odstępie $< d$.
+% Wyprzedzanie: $p = 1/(1+\exp(-(\Delta-\theta)/\sigma))$, $\Delta$ -- przewaga tempa, $\theta$ -- trudność toru.
+% Kara za rozgrzewanie opon na okrążeniu wyjazdowym; zbliżenie stawki pod SC/VSC; kontra rywala.
+% Wynik: P(ukończenia przed rywalem) w funkcji przesunięcia 1. zjazdu -> okno undercutu.
+
+\subsection{Symulacja Monte Carlo}
+\label{sec:mc}
+% Opis generatora realizacji niepewności:
+%  - hazard SC/VSC na okrążenie: h = 1 - (1 - p)^{1/N}, czas trwania ~ U{3..6} / U{1..3}
+%  - deszcz: P(rain), początek ~ U, czas trwania ~ U
+%  - szum okrążenia ~ N(0, sigma_drv), mnożnik degradacji ~ LogNormal, czas postoju + nieudany postój
+%  - wspólne liczby losowe dla wszystkich ocenianych strategii
+% Polityki: plan sztywny (pętla otwarta), plan + reguła SC, DP re-planowanie (pętla zamknięta)
+% Miary: E[T], sigma, P5/P95, CVaR95, P(najlepsza), średni żal.
+\begin{equation}
+    \mathrm{CVaR}_{0{,}95}(T) = \mathbb{E}\left[T \mid T \ge q_{0{,}95}(T)\right]
+\end{equation}
+\myequations{Warunkowa wartość zagrożona}

@@ -1,0 +1,40 @@
+# Repozytorium pracy inżynierskiej: tylko kod (projekt/) i źródła tekstu (praca/).
+/*
+!/.gitignore
+!/README.md
+!/PLAN.md
+!/projekt/
+!/praca/
+
+# --- system ---
+.DS_Store
+
+# --- projekt (Python) ---
+projekt/.venv/
+projekt/data_out/
+projekt/data_out*/
+projekt/figures_out/
+projekt/.pytest_cache/
+**/__pycache__/
+*.egg-info/
+
+# --- praca (pliki pomocnicze LaTeX-a; PDF generowany z źródeł) ---
+praca/*.aux
+praca/*.bbl
+praca/*.blg
+praca/*-blx.bib
+praca/*.equ
+praca/*.fdb_latexmk
+praca/*.fls
+praca/*.lof
+praca/*.log
+praca/*.lol
+praca/*.lot
+praca/*.nlo
+praca/*.nls
+praca/*.ilg
+praca/*.out
+praca/*.run.xml
+praca/*.synctex.gz
+praca/*.toc
+praca/main.pdf
